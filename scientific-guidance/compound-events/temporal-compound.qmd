@@ -19,24 +19,24 @@ resources:
 
 
 ## What are temporally compounding events?
+https://analytics.cal-adapt.org/glossary/index.html#compound-event
 In a compound event, a hazard is caused by the combined effects of multiple climate and/or weather phenomena (1).
 The phenomena contributing to the compound event may be concurrent or separated in time (pre-conditioned).
 The constituent events may or may not be extreme events in their own right (2). Compound events may also 
 be influenced by large-scale drivers such as ENSO or global warming (1). Impacts from compound events
-can affect the natural environment, infrastructure, human health, and more.
+can negatively affect the natural environment, infrastructure, human health, and more.
 
 ### Types of temporally compounding events
 A *concurrent compound event* features multiple events that occur simultaneously to create an impact.
 For example, the occurence of high humidity + high nighttime temperatures during a heatwave can
-combine to have a large impact on human health.
+combine to have a large impact on human health. -> add to glossary
 
-In a *cascading compound event*, there is a succession of events that combine to create new hazards
-with their own downstream effects. For example, the combination of high winds and high temperatures
-can lead to a wildfire.
+In a *cascading compound event*, there is a succession of events whose combination leads to exacerbated impacts. For example, the combination of high winds and high temperatures
+can lead to a wildfire. link to glossary - https://analytics.cal-adapt.org/glossary/index.html#cascading-event
 
 In a *pre-conditioned compound event*, the impacts are intensified by prior conditions that underly
 further events. For example, the impacts of hot temperatures in a heat wave can be amplified by
-pre-existing drought.
+pre-existing drought. -> add to glossary. How to relate/separate this from cascading event?
 
 Concurrent: High humidity + High nighttime temperatures --> heatwave
 Cascading: High wind + High temperature --> wildfire
@@ -47,6 +47,8 @@ Pre-conditioned: High temperature + low precipitation --> drought, heatwave
 ### 1. Define compound event
 Determine what the components of the compound event is, and which notebook is needed to 
 find the hits for that event.
+
+Formula: Variables + exceedance values + timescales
 
 Event finder:
 Find events that exceed a threshold for a given duration

@@ -95,6 +95,11 @@
     "definition": "A single simulation or GCM run within a larger set of simulations (referred to as an ensemble) that are generated to assess the uncertainty and variability in climate model projections. Each ensemble member is typically produced by slightly varying the initial conditions, model parameters, or by using different models altogether."
   },
   {
+    "term": "ERA5 reanalysis",
+    "slug": "era5-reanalysis",
+    "definition": "A global atmospheric reanalysis produced by the European Centre for Medium-Range Weather Forecasts (ECMWF) as part of the Copernicus Climate Change Service. A reanalysis blends historical observations (from weather stations, satellites, weather balloons, and other sources) with a numerical weather model to create a consistent, gridded record of past atmospheric conditions. ERA5 provides hourly estimates of many variables at roughly 31 km resolution from 1940 to the present, and is widely used as an observation-based reference for evaluating climate models. Because ERA5 represents what the weather was, rather than a simulated climate, it is also used as the input to regional models like WRF to produce historical downscaled data that can be compared with GCM-driven simulations."
+  },
+  {
     "term": "Extreme value analysis",
     "slug": "extreme-value-analysis",
     "definition": "An area of statistical analysis focused on extremes relative to the median of a probability distribution. Concepts from extreme value analysis can be used to analyze extreme weather events (such as a heat wave or extreme precipitation event), including event return levels and return periods."
@@ -158,6 +163,11 @@
     "term": "Land use exclusion",
     "slug": "land-use-exclusion",
     "definition": "A restriction that makes a location unsuitable or unavailable for development, such as protected land, steep terrain, urbanized areas, or open water."
+  },
+  {
+    "term": "LOCA2",
+    "slug": "loca2",
+    "definition": "Localized Constructed Analogs, version 2 (LOCA2), is a statistical downscaling method developed at Scripps Institution of Oceanography, UC San Diego. LOCA2 produces fine-scale daily climate data from coarser global climate model output by identifying historical weather patterns in observations that best match each day of a model’s output, then using them to construct the downscaled field. The method is applied to CMIP6 global climate models (GCMs). Cal-Adapt hosts a California-specific implementation, LOCA2-Hybrid, which applies the LOCA2 statistical downscaling method to the dynamically-downscaled WRF simulations. For more on how LOCA2-Hybrid differs from WRF and how to choose between them, see [WRF vs. LOCA2-Hybrid](https://analytics.cal-adapt.org/scientific-guidance/WRF-vs-LOCA2-Hybrid.html). More information is available from the [LOCA2-Hybrid project page](https://loca.ucsd.edu/loca-version-2-for-california-ca-may-2023/)."
   },
   {
     "term": "Localization",
@@ -288,6 +298,11 @@
     "term": "Working group",
     "slug": "working-group",
     "definition": "In the context of Cal-Adapt, a working group refers to a focused discussion involving a diverse group of climate scientists, social scientists, energy sector partners, platform developers, data users, and other partners."
+  },
+  {
+    "term": "WRF",
+    "slug": "wrf",
+    "definition": "The Weather Research and Forecasting ([WRF](https://www.mmm.ucar.edu/models/wrf)) model is an open-source regional weather and climate model developed by the National Center for Atmospheric Research and partner institutions. WRF is a physics-based model that simulates atmospheric processes at fine spatial scales over a limited area. Cal-Adapt’s hourly, high-resolution data for California and surrounding regions were dynamically downscaled from CMIP6 global climate models (GCMs) using the WRF model."
   },
   {
     "term": "Extreme meteorological year (XMY)",

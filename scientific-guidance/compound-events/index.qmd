@@ -37,3 +37,6 @@ These tools allow users to:
 - Reduce resource intensive runs through climate-informed decision making
 - Incorporate uncertainty into end-user application
 - Climate-informed aggregation of simulations
+
+Link to tutorial page: 
+- [**Compound Events Tutorial**](compound-event-tutorial.qmd)

@@ -43,6 +43,7 @@ This notebook compares a smoothed anomaly timeseries relative to a historical ba
 The thresholds in this notebook are hard-coded. The low value threshold is the 25th percentile, and the high value thresholds is the 75th percentile. Users are able to customize the variable, event duration, and location of interest. The notebook will produces results for all available WRF and LOCA2 simulations.
 
 The Climate State Finder is well suited to identifying longer-term events that are unusual relative to their baseline climatology. For example, this notebook can be used to identify months that are hotter/colder than average or 3-month periods that are wetter/drier than average.
+
 ::: {#fig-climate-state-finder}
 ![](figures/static/climate_state_finder_example_figure.png){fig-alt="Alt text"}
 
@@ -125,10 +126,10 @@ Once the notebook is finished, it will save a parquet file containing a pandas t
 
 The Event Finder will save results as a table. An excerpt with two rows from this example is shown below. The first row is for a day with no precipitation, so the "event_hit" column shows a 0. The second row is showing a day with precipitation over the 980th percentile threshold, so the "event_hit" column contains a 1.  
 
-| | | sim | time | t2max | warming_level | spatial_ref | centered_year | event_hit | 
-|-|-|-----|------|------|---------------|-------------|---------------|-----------|
-| WRF | 0 | WRF_UCLA_MPI-ESM1-2-HR_ssp370_day_d03_r3i1p1f1 | 2000-01-01 | 53.609898 | 2.0 | 0.0 | 2045.0 | 0.0 | 
-|      | 202 | WRF_UCLA_MPI-ESM1-2-HR_ssp370_day_d03_r3i1p1f1 | 2000-07-22 | 93.737671 	 | 2.0 | 0.0 | 2045.0 | 1.0 |
+| sim | time | t2max | warming_level |  event_hit | 
+|-----|------|-------|---------------|-----------|
+| WRF_UCLA_MPI-ESM1-2-HR_ssp370_day_d03_r3i1p1f1 | 2000-01-01 | 53.609898 | 2.0 | 0.0 | 
+| WRF_UCLA_MPI-ESM1-2-HR_ssp370_day_d03_r3i1p1f1 | 2000-07-22 | 93.737671 	 | 2.0 | 1.0 |
 
 
 #### 2.2. Climate State Finder
@@ -157,18 +158,32 @@ For the duration, select 12 months. The units of the duration will be the same a
 duration = 12  # months
 ```
 
-The Climate State Finder will output a table of hits. The "climate_state_high" and "climate_state_low" variables show the thresholds for "high" or "low" precipitation anomalies for each simulation. The "climate_state_hit" variable indicates whether an anomalously high or low value occured that month using a 0 for no hit, a -1 for a low hit, and a 1 for a high hit. The hit can be verified by reading the value in the "Precipitation (total)" column showing the precipitation anomaly value. In the second row of the table below, there is a low climate state hit because the "Precipitation (total)" value of -0.086747 is lower than the "climate_state_low" value of -0.031861.
+To set the spatial domain, the `roi` (region of interest) and `spatial_domain_name` (domain name for figure heading) variables must be set. By default, the notebook demonstrates how to use a region from a shapefile. To use a different region, comment or remove the code to set these variables from a shapefile and replace that code with your own `roi` and `spatial_domain_name`. The `roi` parameter can be set to any valid value for the [climakitae 'clip' processor](https://cal-adapt.github.io/climakitae/dev/climate-data-interface/howto/clip/), but only one region can be selected.
 
-| | sim | time | climate_state_high | climate_state_low | climate_state_hit | Precipitation (total) | 
-|-|-----|------|--------------------|-------------------|-------------------|-----------------------|
-|46680 |  	WRF_UCLA_EC-Earth3_ssp370_mon_d03_r1i1p1f1 	 | 2020-01-01 | 0.054963 | -0.031861 	 | 0.0 | -0.063670 |
-| 46668 |  	WRF_UCLA_EC-Earth3_ssp370_mon_d03_r1i1p1f1 	|  	2019-01-01 	 | 0.054963 	 | -0.031861 | -1.0 | -0.086747 |
+For this example, the region of interest is "Los Angeles County" to use the preset Los Angeles County boundary from climakitae.
 
-#### 2.3 Next Steps
+2. Select Spatial Domain 
+```{{python}}
+roi = "Los Angeles County"
+spatial_domain_name = "LA County"
+```
+
+Once the notebook parameters have been customized, run the notebook in its entirety.
+
+The Climate State Finder will output a table of hits. The "climate_state_high" and "climate_state_low" variables show the thresholds for "high" or "low" precipitation anomalies for each simulation. The "climate_state_hit" variable indicates whether an anomalously high or low value occured that month using a 0 for no hit, a -1 for a low hit, and a 1 for a high hit. The hit can be verified by reading the value in the "Precipitation (total)" column showing the precipitation anomaly value. In the second row of the table below, there is a low climate state hit because the "Precipitation (total)" value of -0.121799 is lower than the "climate_state_low" value of -0.059345.
+
+TODO: Explain how the event_hit is actually only flagging the first month of the 12-month period.
+
+| sim | time | climate_state_high | climate_state_low | climate_state_hit | Precipitation (total) | 
+|-----|------|--------------------|-------------------|-------------------|-----------------------|
+| WRF_UCLA_EC-Earth3_ssp370_mon_d03_r1i1p1f1  | 2007-08-01 | 0.103242 | -0.059345| 0.0 | -0.028811 |
+| WRF_UCLA_EC-Earth3_ssp370_mon_d03_r1i1p1f1 	|	2009-12-01 | 0.103242 | -0.059345 | -1.0 | -0.121799 |
+
+### 3 Next Steps
 
 >> Say a little about how to combined the results
 
-### 3. Examples of compound hazard combinations:
+### 4. Examples of compound hazard combinations:
 
 This tutorial demonstrated how to use the Event Finder and Climate State finder notebooks to quantify a hot+dry compound event.
 Below are examples of other compound event combintations that can be explored. The example thresholds are provided for demonstration and will not be relevant to all cases or locations.

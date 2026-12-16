@@ -38,5 +38,5 @@ These tools allow users to:
 - Incorporate uncertainty into end-user application
 - Climate-informed aggregation of simulations
 
-Link to tutorial page: 
-- [**Compound Events Tutorial**](compound-event-tutorial.qmd)
+Link to tutorial page:  
+- [**Compound Event Tutorial**](compound-event-tutorial.qmd)

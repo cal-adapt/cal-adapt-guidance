@@ -1,0 +1,31 @@
+---
+title: "Thresholds: When to use a percentile vs. a fixed threshold"
+author:
+  - name:
+      literal: "Cal-Adapt"
+date: "2026-12-17"
+date-modified: &date-modified "2026-12-17"
+citation:
+  publisher: "Cal-Adapt"
+  issued: *date-modified
+format:
+  html: default
+  pdf: default
+---
+
+## Overview 
+Overall goal: Craft a compelling story for a decision-maker / utility that provides answers (solutions?) to “Where are compound hazards most likely to impact utility operations?”
+Connect to impacts: elevated wildfire potential, drought-related vegetation stress, extreme heat impact on infrastructure and human health, change in electricity demand
+What conditions could create significant operational impacts → threshold based
+What conditions are unusually extreme relative to local climate → percentile based
+Potential additional storyline to convey: what does a historical 98th percentile event look like in the future?
+
+Threshold based:
+Operationally meaningful thresholds (asset safety)
+Previous meaningful extreme events (2022 heatwave)
+Limitation
+Super evident for LA county: 86 vs. 102.2°F (98th percentile) may be highly consequential in one area but common in another
+
+Decision tree use cases for percentile vs. threshold based extremes 
+Fixed thresholds for absolute hazards → evaluating impacts tied to physical or engineering limits, regional comparison
+Percentile thresholds for relative extremes → highlight departure from typical

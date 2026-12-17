@@ -20,12 +20,69 @@ What conditions could create significant operational impacts → threshold based
 What conditions are unusually extreme relative to local climate → percentile based
 Potential additional storyline to convey: what does a historical 98th percentile event look like in the future?
 
-Threshold based:
-Operationally meaningful thresholds (asset safety)
-Previous meaningful extreme events (2022 heatwave)
-Limitation
-Super evident for LA county: 86 vs. 102.2°F (98th percentile) may be highly consequential in one area but common in another
+Provide figures from Ana analyses
 
+
+Start:
+1. How do we define an "event" of interest
+- Heatwave of particular magnitude and duration
+- Winds over a particular level (hurricane? -- relate more to CA)
+- third cool example
+
+2. Definition requires a threshold / tipping point
+- But how do we define a threshold
+- Most common would be a fixed level value
+    - Threshold based:
+      - Operationally meaningful thresholds (asset safety)
+      - Previous meaningful extreme events (2022 heatwave)
+      - Limitation
+        - Super evident for LA county: 86 vs. 102.2°F (98th percentile) may be highly consequential in one area but common in another
+- propose alternative for a percentile based
+- pros and cons of each, related to energy but more too
+
+3. Use case decision tree
 Decision tree use cases for percentile vs. threshold based extremes 
 Fixed thresholds for absolute hazards → evaluating impacts tied to physical or engineering limits, regional comparison
 Percentile thresholds for relative extremes → highlight departure from typical
+
+1. Define your event (e.g., high heat + low winds --> wildfire)
+2. Do you need to know specifics or comparative?
+- specifics --> threshold
+- comparative --> percentile
+
+3. Is there a known impact threshold? 
+  such as asset limit (104°F for temp, wind threshold for turbines), regulation (example)
+3 - yes. Do both/all have a threshold? (both pieces of compound hazard)
+  yes. fixed threshold
+  example 1
+  example 2
+  example 3
+
+3 - no. Compare different locations or difference scenarios?
+  such as regional, seasons, climate scenarios
+  example 1
+  example 2
+  example 3
+
+connect to examples Ana is producing
+- perhaps the same event but in both ways to highlight different analyses
+
+
+key
+[] for questions
+() for examples
+{} for decisions
+
+```{mermaid}
+flowchart UD
+  A[Define your event\n(e.g., high heat + low winds)] --> B[Are you concerned with an absolute hazard or a relative one?]
+  B --> C{Absolute}
+  C --> D(Asset safety: e.g., 104°F asset limit, 22 m/s turbine wind cutoff)
+  C --> E(Historically relevant extremes: e.g. 2020 Heatwave)
+  C --> F()
+
+  B --> G{Relative}
+  G --> H(Departure from typical conditions)
+  G --> I(Seasonal)
+  G --> J()
+```

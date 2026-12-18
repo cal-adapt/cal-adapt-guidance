@@ -59,6 +59,8 @@ website:
             text: Climate Profiles
           - href: scientific-guidance/census-tracts.qmd
             text: Census Tracts
+          - href: scientific-guidance/compound-events/index.qmd
+            text: Compound Events
       - text: Data & Tools
         menu:
           - href: data-tools/data-catalog.qmd
@@ -155,6 +157,11 @@ website:
             - scientific-guidance/climate_profiles/extreme-met-year.qmd
         - text: Census Tracts
           href: scientific-guidance/census-tracts.qmd
+        - text: "Compound Events"
+          href: scientific-guidance/compound-events/index.qmd
+          contents:
+            - text: "Compound Events Tutorial"
+              href: scientific-guidance/compound-events/compound-event-tutorial.qmd
     - id: data-tools
       title: "Data & Tools"
       style: docked

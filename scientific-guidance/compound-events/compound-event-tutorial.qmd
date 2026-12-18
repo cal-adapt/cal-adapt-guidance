@@ -1,5 +1,5 @@
 ---
-title: "Compounded Event Tutorial"
+title: "Compound Events Tutorial"
 aliases:
   - /compound-events/compound-event-tutorial
 author:
@@ -13,8 +13,6 @@ citation:
 format:
   html: default
   pdf: default
-resources:
-  - figures/static/
 ---
 
 
@@ -35,17 +33,6 @@ The Event Finder works with the raw data values, not anomalies relative to a bas
 Example of event finder output for a single simulation. Red dots mark days with a positive event hit (Maximum Air Temperature exceeding the 98th percentile).
 :::
 
-The Event Finder notebook has many customizable user settings that are explained in more depth in Box 1.
-
-<details id="box-1" class="orange-collapsable-box">
-<summary class="box-title">Box 1: Event Finder user options</summary>
-
-**Customization Options:** Customizable parameters are included for variable, event threshold, event duration, event threshold, location, spatial aggregation method, warming levels, and simulations.
-
-**Output:** The notebook produces a table of simulations, dates, and event hits (positive event identifications). If the spatial aggregation parameter is set to include maps, a spatial array of event hits will be saved to NetCDF. In addition, the notebook generates timeseries plots for all models (similar to Figure 1).
-
-</details>
-
 ### Climate State Finder notebook   
 This notebook compares a smoothed anomaly timeseries relative to a baseline value to identify blocks of time when a variable is in a high or low anomaly state. It uses the 25th and 75th percentile values as the low and high thresholds, respectively. 
 
@@ -56,15 +43,6 @@ The Climate State Finder is well suited to identifying longer-term events that a
 
 Example of climate state finder output for a single simulation. Red shading indicates anomalously wet periods, and blue shading indicates anomalously dry periods.
 :::
-
-The key parameters that can be customized are explained further in Box 2.
-
-<details id="box-1" class="orange-collapsable-box">
-<summary class="box-title">Box 2: Climate State Finder user options</summary>
-**Customization Options:** This notebook has customizable parameters for variable, event duration, warming levels, location, and spatial aggregation method. For event thresholds, it uses hard-coded percentile thresholds based on the baseline global warming level time period.
-
-**Output:** The notebook will generate a table of simulations, thresholds, and dates of exceedance saved as a parquet file. It will also output timeseries figures for all models with the high and low periods shaded (similar to Figure 2).
-</details>
 
 ## Tutorial: Analyze a Hot + Dry event
 
@@ -247,21 +225,23 @@ In this example, -1.0 is assigned to the first month of a consecutive 12-month p
 
 ### 4. Next Steps
 
-The outputs from the Event Finder and Climate State notebooks can be combined to find dates with overlapping event hits. There are many options for combining and presenting these results. This section demonstrates two ways to present compound events data. 
+There are many options for bringing together the results from the Finders notebooks for a complete compound events analysis. The event hit and climate state hit data saved by the notebooks can be further processed with Python or another programming language. A typical way to use this output is to find periods of time with overlapping hits between two or more event types.  
+
+This section provides two examples of figures that can be produced with outputs from the Finders notebooks. The first is a bar chart that compares multiple Global Warming Levels. The second is a map that shows the frequency of overlapping event hits for two warming levels.
 
 **Bar Chart**
 
-The notebooks can be run for multiple global warming levels to create comparisons such as the bar plot below.
+This bar chart was made with outputs from both the Event Finder and Climate State Finder notebooks for a hot + dry event in the Los Angeles Department of Water and Power (LADWP) service area. The notebooks were run once for each warming level. Custom Python code was written to find the frequency of overlapping events and create a bar chart of those results.
 
 ::: {#fig-bar-chart}
 ![](figures/static/LADWP_region_t2max98th_prec25th3mon.png){fig-alt="Alt text"}
 
-This bar chart counts days with high temperature over the 98th percentile (GWL 0.8°C) that occur during a 3-month dry period in the LADWP service region.
+This bar chart counts days with high temperature over the 98th percentile (GWL 0.8°C) that occur during a 3-month dry period in the LADWP service region. The dark line at the top of each bar indicates the confidence interval.
 :::
 
 **Maps**
 
-The Event Finder can output spatial data for map making. The example below shows a combination of multiple event types from the Event Finder for a region.
+The Event Finder can output spatial data for map making. To make the map shown below, the Event Finder was run multiple times for WRF models only to find hot and windy months in the coastal portion of the LADWP service area. Python code was written to find the frequency of overlapping events and map the results.
 
 ::: {#fig-compound-map}
 ![](figures/static/hot+windy_80F1mon_coastal_LADWP.png){fig-alt="A two-panel map figure comparing hot + windy months for global warming levels 0.8 and 3.0 in the coastal LADWP service area."}
@@ -269,32 +249,57 @@ The Event Finder can output spatial data for map making. The example below shows
 This map shows the number of months with a mean daily maximum air temperature over 80°F and mean 10-m wind speeds over the 90th percentile for the coastal portion of the LADWP service region. Because these events are rare, the counts are shown over the entire 30-year warming level period.
 :::
 
+**Bulk Data Analysis**
+
+For work that necessitates finding event hits for a large number of locations, warming levels, or thresholds, it may be inefficient to work in the Jupyter notebook format. The Python code in the notebooks can be exported into a Python script where it can be edited for a specific use case or run on a cluster for greater throughput.
+
 ## Examples of Compound Events
 
 This tutorial demonstrated how to use the Event Finder and Climate State finder notebooks to quantify a hot+dry compound event.
 Below are examples of other compound event combintations that can be explored. The example thresholds are provided for demonstration and will not be relevant to all cases or locations.
 
-1. Hot + windy - a fire weather compound event.  
-Use the Event Finder to identify days with high temperatures over the 98th percentile. 
-Use the Event Finder to identify days with wind speeds over the 75th percentile.  
-Identify days with overlapping hits.  
 
-2. High precipitation + windy - an atmospheric river compound event.  
-Use the Event Finder to identify days with wind speeds over the 75ht percentile.  
-Use the Event Finder to identify 3-day periods with at least 0.2 inches per day of precipitation.  
-Identify days with overlapping hits.  
+<details id="box-1" class="orange-collapsable-box">
+<summary class="box-title">Hot + windy: a fire weather compound event</summary>
 
-3. Consecutive high precipitation events.  
-Use the Event Finder to identify days with precipitation totals over the 90th percentile.  
-Use the Event Finder to identify days with precipitation totals over the 1-in-10 return value.  
-Identify 7-day periods that contain both event type hits on different days.  
+1. Use the Event Finder to identify days with high temperatures over the 98th percentile. 
+2. Use the Event Finder to identify days with wind speeds over the 75th percentile.  
+3. Identify days with overlapping hits.  
 
-4. High precipitation event during wet period - a preconditioned flood metric.    
-Use the Climate State Finder to identify 3-month periods with anomalous precipitation above the 90th percentile.  
-Use the Event Finder to identify days with precipitation toals over the 1-in-2 return value.   
-Identify wet day hits that occur after 3-month wet periods.  
+</details>
 
-5. Extended hot + dry periods - a long term drought metric.  
-Use the Climate State Finder to identify 6-month periods with anomalous precipitation below the 50th percentile.  
-Use the Climate State Finder to identify 6-month periods with anomalous average temperatures above the 50th percentile.  
-Identify months of overlap between these periods.   
+<details id="box-1" class="orange-collapsable-box">
+<summary class="box-title">High precipitation + windy: an atmospheric river compound event</summary>
+
+1. Use the Event Finder to identify days with wind speeds over the 75ht percentile.  
+2. Use the Event Finder to identify 3-day periods with at least 0.2 inches per day of precipitation.  
+3. Identify days with overlapping hits.  
+
+</details>
+
+<details id="box-1" class="orange-collapsable-box">
+<summary class="box-title">Consecutive high precipitation events</summary>
+
+1. Use the Event Finder to identify days with precipitation totals over the 90th percentile.  
+2. Use the Event Finder to identify days with precipitation totals over the 1-in-10 return value.  
+3. Identify 7-day periods that contain both event type hits on different days.  
+
+</details>
+
+<details id="box-1" class="orange-collapsable-box">
+<summary class="box-title">High precipitation event during wet period: a preconditioned flood potential metric</summary>
+
+1. Use the Climate State Finder to identify 3-month periods with anomalous precipitation above the 75th percentile.  
+2. Use the Event Finder to identify days with precipitation toals over the 1-in-2 return value.   
+3. Identify wet day hits that occur after 3-month wet periods.    
+
+</details>
+
+<details id="box-1" class="orange-collapsable-box">
+<summary class="box-title">Extended hot + dry periods: a long term drought metric</summary>
+
+1. Use the Climate State Finder to identify 6-month periods with anomalous precipitation below the 25th percentile.  
+2. Use the Climate State Finder to identify 6-month periods with anomalous average temperatures above the 75th percentile.  
+3. Identify periods of overlap between these states.    
+
+</details>

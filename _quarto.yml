@@ -59,6 +59,8 @@ website:
             text: Climate Profiles
           - href: scientific-guidance/census-tracts.qmd
             text: Census Tracts
+          - href: scientific-guidance/data-quality/index.qmd
+            text: Data Quality
       - text: Data & Tools
         menu:
           - href: data-tools/data-catalog.qmd
@@ -155,6 +157,17 @@ website:
             - scientific-guidance/climate_profiles/extreme-met-year.qmd
         - text: Census Tracts
           href: scientific-guidance/census-tracts.qmd
+        - text: "Data Quality"
+          href: scientific-guidance/data-quality/index.qmd
+          contents:
+            - scientific-guidance/data-quality/scope-and-definitions.qmd
+            - scientific-guidance/data-quality/provenance.qmd
+            - scientific-guidance/data-quality/wind-speed.qmd
+            - scientific-guidance/data-quality/relative-humidity.qmd
+            - scientific-guidance/data-quality/shortwave-flux.qmd
+            - scientific-guidance/data-quality/air-temperature.qmd
+            - scientific-guidance/data-quality/recommendation-matrix.qmd
+            - scientific-guidance/data-quality/variable-cards.qmd
     - id: data-tools
       title: "Data & Tools"
       style: docked

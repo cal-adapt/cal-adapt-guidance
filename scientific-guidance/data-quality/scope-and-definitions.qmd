@@ -1,0 +1,76 @@
+---
+title: "Scope & Definitions"
+author:
+  - name:
+      literal: "Cal-Adapt"
+date: "2026-12-21"
+date-modified: &date-modified "2026-12-21"
+citation:
+  publisher: "Cal-Adapt"
+  issued: *date-modified
+format:
+  html: default
+  pdf: default
+---
+
+This page sets out the boundaries and the method used to characterize every variable in the [Data Quality](index.qmd) section, so that results are comparable across variables and the work is repeatable.
+
+## Which datasets are in scope?
+
+The two downscaling methods treat most variables in fundamentally different ways. That difference is the most useful thing to know about them.
+
+- **WRF, 3 km over California**: the [dynamical downscaling](/glossary/index.qmd#dynamical-downscaling) method, which physically *simulates* the atmosphere. Output is natively hourly and resolves terrain-driven and mesoscale (regional-scale) flow [@rahimiOverview2024].
+- **LOCA2-Hybrid, 3 km over California**: the hybrid-[statistical downscaling](/glossary/index.qmd#statistical-downscaling) method. It is trained to reproduce a target dataset, so it inherits that target's spatial structure rather than generating its own [@pierce-locav2-2023; @pierce-locav2-training-data-2023].
+
+The evaluations cover near-surface variables over the 3 km California domain. Comparisons against observations use the historical period, 1980–2014. For the models and scenarios available in each dataset, see [Climate Model Simulations](/data-tools/data-documentation/climate-model-sims.qmd).
+
+## What does "good" mean? {#sec-good}
+
+"The data are good" means different things for different use cases. Each combination of variable and use case is therefore scored against explicit dimensions rather than given a single overall rating.
+
+| Dimension | What it captures |
+|---|---|
+| Mean bias | Absolute bias compared with observations |
+| Spatial pattern fidelity | Whether the maxima are in the right places; statistical downscaling inherits a smoother field |
+| Extremes and distribution shape | The tails, and the *shape* of the distribution |
+
+: Core quality dimensions used to score each variable. Variable pages add others, such as terrain response and seasonal structure, where the data allow. {#tbl-quality-dimensions .striped}
+
+## Which references are the data compared against? {#sec-references}
+
+Three types of reference are used, ordered by what each can settle. **The order is part of the method.**
+
+| Reference | Example | Can answer | Cannot answer |
+|---|---|---|---|
+| Point observations | Historical Data Platform (HDP) weather stations | Is the dataset right where we measured? | Ocean, unobstructed high terrain, or anywhere unsampled |
+| Independent fine-scale model | CONUS404 (4 km) | Do independent models agree? | Whether either is right |
+| Reanalysis | ERA5 (0.25°) | Where and when do coarse and fine fields diverge? | Fine-scale structure |
+
+: Reference data used to evaluate the Analytics Engine datasets, in order of priority. {#tbl-reference-hierarchy .striped}
+
+**Observations come first.** A ratio against a coarse reanalysis measures a *distance*, not an error. At 0.25° (about 31 km), [ERA5](/glossary/index.qmd#era5-reanalysis) cannot represent a 3 km ridge–valley contrast. Disagreement over terrain is expected and is not, by itself, evidence against either dataset.
+
+**The reanalysis earns its place through coverage.** It is the only reference that is complete and uniform, so it is the only one that can supply a *control region*: somewhere the effect being tested should disappear. For wind, that region is the ocean, where a resolution effect must vanish and a calibration error must not.
+
+::: {.callout-tip title="Station siting is the limiting factor"}
+Instrument height is usually standardized, but where the instrument *stands* is not. That difference is a large source of scatter in every station comparison. Open, exposed sites behave differently from sheltered ones.
+:::
+
+## How is the metric chosen? {#sec-metric}
+
+No single metric works for every variable. Wind speed has no upper bound, while relative humidity is bounded between 0 and 100%.
+
+A ratio is misleading for a bounded variable. Where observed relative humidity is 90%, no model can score above 1.11 however wrong it is, so a map of the ratio mostly shows where the observations are high. The metric is therefore chosen before any comparison is run, and stated on each variable page.
+
+Two diagnostics are used alongside bias:
+
+- **Distribution analysis** examines the overall shape of the variable's distribution.
+- **Quantile comparison** plots modeled quantiles against observed quantiles (a Q–Q plot). A straight line means the difference is a shift and a stretch, which a simple correction can address. A curve means it is not.
+
+## What limitations are already known?
+
+- Absolute bias is sensitive to model configuration.
+- Complex terrain and coastal transitions are where both model error and the observational reference are worst [@adhikariEvaluation2024].
+- Reference observations are sparse in parts of California, which affects any method trained on them. Whether an adjustment derived at stations can be extended to the full grid is an open question.
+- It is not yet established whether projected changes are as robust for *maximum* winds as for average winds.
+- It is not yet established whether spatial patterns of change are consistent across [global warming levels](/scientific-guidance/global-warming-levels.qmd).

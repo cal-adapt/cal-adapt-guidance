@@ -1,0 +1,12 @@
+---
+title: "Relative humidity (`hurs`)"
+citation: false
+format:
+  html: default
+---
+
+::: {.callout-note title="Coming soon"}
+The data quality evaluation for this variable is in preparation.
+:::
+
+In the meantime, see [Scope & Definitions](scope-and-definitions.qmd) for how variables are evaluated, or [Wind speed at 10m (`wspeed`)](wind-speed.qmd) for a completed example.

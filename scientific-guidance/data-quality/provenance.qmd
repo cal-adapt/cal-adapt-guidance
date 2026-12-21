@@ -1,0 +1,72 @@
+---
+title: "Provenance"
+author:
+  - name:
+      literal: "Cal-Adapt"
+date: "2026-12-21"
+date-modified: &date-modified "2026-12-21"
+citation:
+  publisher: "Cal-Adapt"
+  issued: *date-modified
+format:
+  html: default
+  pdf: default
+---
+
+This page traces the path from a raw global climate model to the value a user retrieves from the Analytics Engine. Every variable follows the same stages. What changes are the variable-specific branches and the known issues.
+
+## What steps do all variables share?
+
+1. **Global climate model**: [CMIP6](/glossary/index.qmd#cmip6) simulations.
+2. **Bias correction**: differs by dataset [@pierce-bias-correction-2023]. For WRF, it is applied beforehand to the global model boundary conditions, for some models only. For LOCA2-Hybrid, it preserves quantiles and is applied to all models.
+3. **Downscaling**: dynamical (WRF, 3 km, hourly) or hybrid-statistical (LOCA2-Hybrid, 3 km, daily).
+4. **Cataloging**: analysis-ready data in the Analytics Engine [Data Catalog](/data-tools/data-catalog.qmd).
+5. **Analytics Engine processing**: [derived variables](/glossary/index.qmd#derived-variable), indices, and [localization](/glossary/index.qmd#localization).
+
+Three things differ by variable: which variables each method publishes, what is derived rather than native, and where known issues arise.
+
+## How is wind produced? {#sec-wind-provenance}
+
+@fig-wind-provenance shows the path for wind. Orange stages are bias correction and Analytics Engine processing steps, where documentation matters most. The red box marks a known issue that is disclosed rather than corrected.
+
+::: {#fig-wind-provenance}
+```{mermaid}
+%%{init: {'flowchart': {'rankSpacing': 25}}}%%
+flowchart TD
+  GCM["Global climate model<br/>CMIP6"]
+
+  APBC["<b>WRF</b><br/>Bias correction of boundary<br/>conditions (some models only)"]
+  WRFDS["Dynamical downscaling<br/>3 km, hourly"]
+  WRFOUT["Native 10 m wind<br/>components"]
+  APBC --> WRFDS --> WRFOUT
+
+  LOCABC["<b>LOCA2-Hybrid</b><br/>Quantile-preserving<br/>bias correction"]
+  LOCADS["Hybrid downscaling<br/>3 km, daily"]
+  LOCAOUT["uas, vas, wspeed"]
+  LOCABC --> LOCADS --> LOCAOUT
+
+  GCM --> APBC
+  GCM --> LOCABC
+  CAT["Data catalog<br/>analysis-ready"]
+  WRFOUT --> CAT
+  LOCAOUT --> CAT
+  AE["Analytics Engine processing<br/>derived speed and direction"]
+  CAT --> AE
+  USER["Analytics Engine users"]
+  AE --> USER
+  NOTE["Known issue: wspeed does not equal<br/>the magnitude of uas and vas.<br/>Use wspeed directly."]
+  LOCAOUT -.-> NOTE
+
+  classDef default fill:#e0e0e0,stroke:#000000,color:#000000
+  classDef doc fill:#fbecda,stroke:#f79226,color:#000000
+  classDef gap fill:#f6d6d4,stroke:#b23b34,color:#000000
+  class APBC,LOCABC,AE doc
+  class NOTE gap
+```
+Path of 10 m wind from global climate model to Analytics Engine user, for WRF and LOCA2-Hybrid.
+:::
+
+### What should users of wind data know?
+
+- **WRF bias correction varies by model.** It is applied for some models and not others. Check which models are bias-corrected in [Climate Model Simulations](/data-tools/data-documentation/climate-model-sims.qmd), and see [which WRF option to use](/scientific-guidance/WRF-vs-LOCA2-Hybrid.qmd).
+- **LOCA2-Hybrid wind speed is its own variable.** `wspeed` is downscaled independently rather than calculated from the components `uas` and `vas`, so the two do not match. Use `wspeed` directly for wind speed. The [`wspeed` variable card](variable-cards.qmd#sec-wspeed) explains why.

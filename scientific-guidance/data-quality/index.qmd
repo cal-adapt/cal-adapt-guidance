@@ -1,0 +1,40 @@
+---
+title: "Data Quality"
+author:
+  - name:
+      literal: "Cal-Adapt"
+date: "2026-12-21"
+date-modified: &date-modified "2026-12-21"
+citation:
+  publisher: "Cal-Adapt"
+  issued: *date-modified
+format:
+  html: default
+  pdf: default
+---
+
+This section describes how well the downscaled climate data in the Cal-Adapt: Analytics Engine (AE) represent observed conditions, one variable at a time. It covers the two downscaled datasets, [WRF](/glossary/index.qmd#wrf) and [LOCA2-Hybrid](/glossary/index.qmd#loca2), and states plainly what each is suited for.
+
+::: {.callout-note title="Document, don't fix"}
+These pages characterize the data and disclose what is known. Where a question is still open, they state the issue and its likely cause rather than resolve it.
+:::
+
+## Which variables are covered?
+
+| Variable | Status | Main finding |
+|--------------------|-------------|------------------------------|
+| [Wind speed at 10m (`wspeed`)](wind-speed.qmd) | Complete, in review | Average wind speed is unbiased at well-sited stations. The distribution is too narrow, so both datasets under-predict wind power density by 13–19%, and WRF produces about one quarter of the observed high-wind days. |
+| [Relative humidity (`hurs`)](relative-humidity.qmd) | In preparation | Coming soon |
+| [Shortwave flux at the surface (`rsds`)](shortwave-flux.qmd) | In preparation | Coming soon |
+| [Air temperature at 2m (`t2`)](air-temperature.qmd) | In preparation | Coming soon |
+
+: Variables covered in this section and their status. Precipitation and snow are candidates for future work. {#tbl-variables-covered .striped}
+
+## Where should users start?
+
+- **To decide whether a dataset suits an application**, see the [Recommendation Matrix](recommendation-matrix.qmd). It lists where each dataset holds up and where it breaks down, by variable and use case.
+- **To look up a variable by name**, see the [Variable Cards](variable-cards.qmd). Each card gives the definition, source, and known issues.
+- **To see what happened to a variable before it reached the catalog**, see [Provenance](provenance.qmd). It traces the path from global climate model to delivered value.
+- **To understand how data quality is evaluated**, see [Scope & Definitions](scope-and-definitions.qmd).
+
+For help choosing between the two datasets more generally, see [WRF vs. LOCA2-Hybrid](/scientific-guidance/WRF-vs-LOCA2-Hybrid.qmd). For guidance on evaluating individual models, see [Model Selection](/scientific-guidance/model-selection.qmd#sec-credibility).

@@ -1,0 +1,412 @@
+---
+title: "Wind speed at 10m (`wspeed`)"
+author:
+  - name:
+      literal: "Cal-Adapt"
+date: "2026-12-21"
+date-modified: &date-modified "2026-12-21"
+citation:
+  publisher: "Cal-Adapt"
+  issued: *date-modified
+format:
+  html: default
+  pdf: default
+resources:
+  - figures/html/
+---
+
+This page characterizes 10 m wind speed in the Cal-Adapt: Analytics Engine for 1980–2014. It evaluates the two downscaled datasets, [WRF](/glossary/index.qmd#wrf) (`wspd10mean`) and [LOCA2-Hybrid](/glossary/index.qmd#loca2) (`wspeed`, labeled "LOCA2" in the figures and tables), using the approach in [Scope & Definitions](scope-and-definitions.qmd). The findings feed the [Recommendation Matrix](recommendation-matrix.qmd).
+
+The data are compared first with station observations from the [Historical Data Platform](https://github.com/Eagle-Rock-Analytics/historical-obs-platform){target="_blank"} (HDP), then with [CONUS404](https://www.usgs.gov/data/conus404-four-kilometer-long-term-regional-hydroclimate-reanalysis-over-conterminous-united){target="_blank"}, an independent 4 km regional model, and with [ERA5](https://cds.climate.copernicus.eu/datasets/reanalysis-era5-single-levels?tab=overview){target="_blank"}, a coarser global reanalysis.
+
+::: {.callout-tip title="Main finding"}
+**Average wind speed is right where it can be checked, but the distribution is too narrow.**
+
+- At flat, open airport stations, which best match what a grid cell represents, both datasets are unbiased. The median ratio of modeled to observed wind speed is **0.996** for LOCA2-Hybrid and **0.995** for WRF across 207 stations.
+- At those same stations, both datasets **under-predict wind power density by 13–19%**.
+- WRF's daily maximum wind exceeds 10 m/s on **2.7%** of days at airports, compared with **10.5%** observed. LOCA2-Hybrid publishes no maximum wind speed, so it cannot be checked.
+:::
+
+::: {.callout-important title="Compare against observations first"}
+Comparing a gridded dataset with a reanalysis is often the obvious first step. Over land, the ratio to ERA5 is about 1.6 for WRF and 1.3 for LOCA2-Hybrid. This looks like a large error, but it is not one.
+
+ERA5's grid spacing of about 31 km cannot represent a 3 km ridge–valley contrast. Over terrain, the datasets measure different things, and neither is wrong for disagreeing. [The ERA5 comparison](#sec-era5) is used here as a diagnostic, not as truth.
+:::
+
+## What can station observations tell us? {#sec-stations}
+
+Stations are the primary reference, but they have limits:
+
+- **They are points.** A station samples one spot, while a WRF or LOCA2-Hybrid cell averages 9 km² and an ERA5 cell about 950 km². Part of every difference between model and station comes from this mismatch and cannot be removed.
+- **They do not cover the ocean**, and they are sparse above 2,000 m, where the downscaled datasets and ERA5 diverge most.
+
+Gridded comparisons are therefore still useful for spatial and seasonal structure and for the ocean.
+
+### Station screening
+
+Of 1,207 stations, 338 were removed and **869 were retained**. A station can fail more than one check.
+
+| Reason for removal | Stations |
+|---|---|
+| Record shorter than 60 months | 292 |
+| Fewer than 20 distinct values (stuck sensor) | 98 |
+| Observed average below 0.5 m/s | 46 |
+| Excluded station prefix `RAWS_TR` | 73 |
+
+: Stations removed during screening, by reason. {#tbl-screening .striped}
+
+### Distribution of observed wind
+
+Observed wind speed does not follow a bell curve (@fig-dist-hourly). Across 108 million valid hourly observations, the average is 2.47 m/s, the median 2.00 m/s, the 90th percentile 5.37 m/s, and the 99th percentile 10.20 m/s.
+
+::: {#fig-dist-hourly}
+```{=html}
+<iframe class="d-none d-md-block" src="figures/html/dist_stations_hourly.html" width="100%" height="444px" frameborder="0" scrolling="no" title="Histogram of observed hourly wind speed across all analysis stations, with a spike at zero and most values below 5 m/s."></iframe>
+```
+::: {.content-visible when-format="html"}
+![](figures/static/dist_stations_hourly.png){.d-md-none fig-alt="Histogram of observed hourly wind speed across all analysis stations, with a spike at zero and most values below 5 m/s."}
+:::
+::: {.content-visible when-format="pdf"}
+![](figures/static/dist_stations_hourly.png){fig-alt="Histogram of observed hourly wind speed across all analysis stations, with a spike at zero and most values below 5 m/s."}
+:::
+
+Observed hourly wind speed, pooled across all analysis stations. The spike at zero and the mass below 1.5 m/s reflect reporting convention as much as wind.
+:::
+
+::: {.callout-note title="Calm winds are recorded as zero"}
+Exactly zero is recorded for 13.2% of values, and 38.3% fall below 1.5 m/s. Automated airport stations record wind below about 3 knots as 0, which no model can reproduce. **Every ratio of model to observation on this page is therefore slightly generous to the model.**
+:::
+
+@fig-dist-monthly shows the same observations averaged by month, which is how models and observations are most often compared.
+
+::: {#fig-dist-monthly}
+```{=html}
+<iframe class="d-none d-md-block" src="figures/html/dist_stations_monthly.html" width="100%" height="474px" frameborder="0" scrolling="no" title="Density curves of monthly average wind speed for stations, LOCA2-Hybrid, and WRF, at all stations and at airport stations only."></iframe>
+```
+::: {.content-visible when-format="html"}
+![](figures/static/dist_stations_monthly.png){.d-md-none fig-alt="Density curves of monthly average wind speed for stations, LOCA2-Hybrid, and WRF, at all stations and at airport stations only."}
+:::
+::: {.content-visible when-format="pdf"}
+![](figures/static/dist_stations_monthly.png){fig-alt="Density curves of monthly average wind speed for stations, LOCA2-Hybrid, and WRF, at all stations and at airport stations only."}
+:::
+
+Monthly average wind speed at station locations, for all stations and for airports only. The spike at zero and the broad tail both disappear, so a monthly comparison cannot show the distribution problems described [below](#sec-extremes).
+:::
+
+## Is average wind speed right? {#sec-level}
+
+**At airports, both datasets agree closely with observations.** The median ratio of modeled to observed wind speed is 0.996 for LOCA2-Hybrid and 0.995 for WRF across 207 flat, open stations. Two entirely different downscaling methods land within half a percent of observations and of each other.
+
+::: {.callout-important title="Unbiased is not the same as accurate"}
+Only **33%** of airport stations fall within ±10% of observations for WRF, and **48%** for LOCA2-Hybrid. The middle half of stations spans ratios of 0.84–1.15 and 0.88–1.10, respectively. Errors cancel across 200 stations rather than being small at each one. For a user siting a single project, the ±10% figure is the relevant one.
+:::
+
+At every other class of station, observed wind is lower than modeled wind.
+
+| Station class | Stations | Observed average | LOCA2 ratio | WRF ratio |
+|---|---|---|---|---|
+| Airport | 207 | 2.90 m/s | 0.996 | 0.995 |
+| Vegetated (RAWS) | 469 | 2.41 m/s | 1.171 | 1.517 |
+| Irrigated (CIMIS) | 173 | 1.96 m/s | 1.403 | 1.488 |
+
+: Observed wind speed and median ratio of modeled to observed wind speed, by station class. RAWS are Remote Automatic Weather Stations and CIMIS is the California Irrigation Management Information System. The remaining 20 stations are of mixed class. {#tbl-station-class .striped}
+
+- **Airports record the most wind despite sitting lowest**, at a median elevation of 135 m compared with 1,094 m for RAWS. RAWS exist to represent wildland fire danger, so they often sit in vegetated clearings where the canopy shelters them.
+- **The two datasets diverge at sheltered sites**, although they match at airports. LOCA2-Hybrid is smoother over complex terrain and produces less terrain-driven acceleration, so it lands nearer to sheltered observations.
+
+@fig-agreement-maps maps these ratios. Only the airport class can be used to grade the datasets.
+
+::: {#fig-agreement-maps}
+```{=html}
+<iframe class="d-none d-md-block" src="figures/html/station_agreement_maps.html" width="100%" height="644px" frameborder="0" scrolling="no" title="Two maps of California and Nevada showing the ratio of modeled to observed long-term average wind speed at each station, for WRF and LOCA2-Hybrid."></iframe>
+```
+::: {.content-visible when-format="html"}
+![](figures/static/station_agreement_maps.png){.d-md-none fig-alt="Two maps of California and Nevada showing the ratio of modeled to observed long-term average wind speed at each station, for WRF and LOCA2-Hybrid."}
+:::
+::: {.content-visible when-format="pdf"}
+![](figures/static/station_agreement_maps.png){fig-alt="Two maps of California and Nevada showing the ratio of modeled to observed long-term average wind speed at each station, for WRF and LOCA2-Hybrid."}
+:::
+
+Ratio of modeled to observed long-term average wind speed at each station. Scatter within a region is as large as the difference between regions, which shows the effect of station siting.
+:::
+
+### Do the datasets capture differences between sites?
+
+Both datasets explain variation between sites far better than ERA5 does.
+
+| Station network | ERA5 | LOCA2 | WRF |
+|---|---|---|---|
+| Airport (ASOS/AWOS) | 0.321 | 0.668 | **0.681** |
+| Airport (other ISD) | 0.391 | **0.670** | 0.518 |
+| Irrigated (CIMIS) | 0.065 | 0.571 | **0.656** |
+| Vegetated (RAWS) | 0.294 | **0.799** | 0.444 |
+
+: Correlation between modeled and observed average wind speed across stations, by network. Bold marks the highest value. ASOS and AWOS are automated airport networks, and ISD is the Integrated Surface Database. {#tbl-site-correlation .striped}
+
+ERA5 carries only half of the station-to-station spread that exists (a standard deviation ratio of 0.495). The two downscaled datasets recover most of it (0.86 and 0.92). They carry real local information that ERA5 does not.
+
+## How do the two datasets compare with each other? {#sec-between}
+
+::: {#fig-between}
+```{=html}
+<iframe class="d-none d-md-block" src="figures/html/between_products_stations.html" width="100%" height="624px" frameborder="0" scrolling="no" title="Scatter plot of the WRF model-to-observation ratio against the LOCA2-Hybrid ratio at each station, colored by station class, with a 1:1 line."></iframe>
+```
+::: {.content-visible when-format="html"}
+![](figures/static/between_products_stations.png){.d-md-none fig-alt="Scatter plot of the WRF model-to-observation ratio against the LOCA2-Hybrid ratio at each station, colored by station class, with a 1:1 line."}
+:::
+::: {.content-visible when-format="pdf"}
+![](figures/static/between_products_stations.png){fig-alt="Scatter plot of the WRF model-to-observation ratio against the LOCA2-Hybrid ratio at each station, colored by station class, with a 1:1 line."}
+:::
+
+WRF ratio against LOCA2-Hybrid ratio at each station. Airports cluster around 1.0 on both axes. In the legend, "ridge" denotes the vegetated (RAWS) stations.
+:::
+
+**The WRF runs driven by different sources give nearly the same climate.** The median difference between the two is +0.60%, and the middle half of stations falls between −0.76% and +1.65%. They are therefore treated here as one dataset.
+
+**The difference between WRF and LOCA2-Hybrid depends on where it is measured** (@fig-between).
+
+| Dataset | All stations | Airport | Irrigated |
+|---|---|---|---|
+| LOCA2 | 1.166 | 0.996 | 1.403 |
+| WRF | 1.354 | 0.995 | 1.488 |
+
+: Median ratio of modeled to observed wind speed, by dataset. {#tbl-between .striped}
+
+::: {.callout-note title="Read the all-station column with care"}
+The all-station ratios suggest a large difference between the datasets. Most of it reflects how each one responds to stations that are sheltered in ways neither model knows about. The next comparison avoids that problem.
+:::
+
+## Do independent high-resolution models agree? {#sec-conus404}
+
+The comparison with CONUS404 is made on its own 4 km grid, with no coarse data involved.
+
+| Dataset | Median ratio to CONUS404 | Grid cells |
+|---|---|---|
+| WRF | 1.020 | 225,848 |
+| LOCA2 | 0.902 | 49,773 |
+
+: Median ratio of wind speed to CONUS404. {#tbl-conus404 .striped}
+
+**Two independently built high-resolution models agree to within 2%**, despite different institutions, configurations, and physics choices.
+
+**LOCA2-Hybrid sits 10% below CONUS404**, while sitting 29% *above* ERA5. Statistical downscaling inherits the smoother field it was trained to reproduce and does not create the acceleration a dynamical model generates.
+
+This is consistent with the station results. At airports, both datasets are right. Away from airports, LOCA2-Hybrid is lower than WRF.
+
+## Are the distribution and extremes right? {#sec-extremes}
+
+**This is where both datasets differ from observations, and monthly averages hide it completely.**
+
+::: {#fig-dist-daily}
+```{=html}
+<iframe class="d-none d-md-block" src="figures/html/dist_daily_stations.html" width="100%" height="724px" frameborder="0" scrolling="no" title="Three panels comparing daily wind speed for stations, LOCA2-Hybrid, WRF, and ERA5 at all stations: density, log density, and quantile–quantile."></iframe>
+```
+::: {.content-visible when-format="html"}
+![](figures/static/dist_daily_stations.png){.d-md-none fig-alt="Three panels comparing daily wind speed for stations, LOCA2-Hybrid, WRF, and ERA5 at all stations: density, log density, and quantile–quantile."}
+:::
+::: {.content-visible when-format="pdf"}
+![](figures/static/dist_daily_stations.png){fig-alt="Three panels comparing daily wind speed for stations, LOCA2-Hybrid, WRF, and ERA5 at all stations: density, log density, and quantile–quantile."}
+:::
+
+Daily wind speed at all analysis stations. The density panel shows modeled peaks that are too high and too narrow. The log-density panel shows the missing upper tail. The Q–Q panel compares quantiles with observations.
+:::
+
+::: {#fig-dist-airports}
+```{=html}
+<iframe class="d-none d-md-block" src="figures/html/dist_daily_airports.html" width="100%" height="724px" frameborder="0" scrolling="no" title="Three panels comparing daily wind speed for stations, LOCA2-Hybrid, WRF, and ERA5 at airport stations: density, log density, and quantile–quantile."></iframe>
+```
+::: {.content-visible when-format="html"}
+![](figures/static/dist_daily_airports.png){.d-md-none fig-alt="Three panels comparing daily wind speed for stations, LOCA2-Hybrid, WRF, and ERA5 at airport stations: density, log density, and quantile–quantile."}
+:::
+::: {.content-visible when-format="pdf"}
+![](figures/static/dist_daily_airports.png){fig-alt="Three panels comparing daily wind speed for stations, LOCA2-Hybrid, WRF, and ERA5 at airport stations: density, log density, and quantile–quantile."}
+:::
+
+The same comparison at airport stations only, where the median station ratio is within half a percent of 1.0. The shape problem remains even where the average is right.
+:::
+
+A [Weibull distribution](/glossary/index.qmd#weibull-distribution) is commonly used to describe wind speed. Its shape parameter, `k`, describes the balance between calm and windy days. A lower `k` means a broader distribution. The modeled `k` values are too high, which means too few calm days *and* too few windy ones.
+
+| Source | Average (m/s) | Shape `k` | Scale `A` (m/s) | Power density (W/m²) |
+|---|---|---|---|---|
+| **Stations** | 2.43 | 1.51 | 2.69 | 23.7 |
+| LOCA2 | 2.94 | 2.18 | 3.32 | 27.4 |
+| WRF | 3.40 | 2.92 | 3.81 | 34.3 |
+| ERA5 | 2.16 | 2.32 | 2.44 | 10.3 |
+
+: Weibull parameters and wind power density at all analysis stations, from daily average wind speed. {#tbl-weibull .striped}
+
+At airports, where the average is close, both datasets under-predict power density. Wind speed within 8% of observations still delivers **13–19% less power density**, and a resource assessment would inherit that error.
+
+| Source | Speed ratio | Power density ratio |
+|---|---|---|
+| LOCA2 | 0.977 | 0.812 |
+| WRF | 1.077 | 0.875 |
+| ERA5 | 0.757 | 0.355 |
+
+: Ratio of modeled to observed wind speed and power density at airport stations, from pooled daily values. Speed ratios differ slightly from @tbl-station-class, which reports the median across stations. {#tbl-power .striped}
+
+### Upper tail
+
+::: {#fig-extremes}
+```{=html}
+<iframe class="d-none d-md-block" src="figures/html/extremes_stations.html" width="100%" height="474px" frameborder="0" scrolling="no" title="Quantile–quantile plots of WRF daily maximum wind speed against observations, at all stations and at airports, with modeled values falling below the 1:1 line at high wind speeds."></iframe>
+```
+::: {.content-visible when-format="html"}
+![](figures/static/extremes_stations.png){.d-md-none fig-alt="Quantile–quantile plots of WRF daily maximum wind speed against observations, at all stations and at airports, with modeled values falling below the 1:1 line at high wind speeds."}
+:::
+::: {.content-visible when-format="pdf"}
+![](figures/static/extremes_stations.png){fig-alt="Quantile–quantile plots of WRF daily maximum wind speed against observations, at all stations and at airports, with modeled values falling below the 1:1 line at high wind speeds."}
+:::
+
+WRF daily maximum wind speed against observations. The curves fall further below the 1:1 line as wind speed increases. LOCA2-Hybrid is absent because it publishes no maximum wind speed.
+:::
+
+| Stations | Average ratio | 90th percentile ratio | 99th percentile ratio |
+|---|---|---|---|
+| All stations | 1.124 | 0.974 | **0.867** |
+| Airports | 0.835 | 0.786 | **0.782** |
+
+: Ratio of WRF to observed daily maximum wind speed. {#tbl-upper-tail .striped}
+
+**The ratios fall steadily toward the extremes.** An error in scale would keep them flat. Falling ratios mean the modeled distribution is too narrow at the top. This agrees with the Weibull result but comes independently from daily maxima.
+
+## Do the seasons and regions look right? {#sec-seasonal}
+
+::: {#fig-seasonal}
+```{=html}
+<iframe class="d-none d-md-block" src="figures/html/seasonal_stations.html" width="100%" height="374px" frameborder="0" scrolling="no" title="Line charts of the monthly ratio of modeled to observed wind speed for LOCA2-Hybrid and WRF, at all stations and at airports only."></iframe>
+```
+::: {.content-visible when-format="html"}
+![](figures/static/seasonal_stations.png){.d-md-none fig-alt="Line charts of the monthly ratio of modeled to observed wind speed for LOCA2-Hybrid and WRF, at all stations and at airports only."}
+:::
+::: {.content-visible when-format="pdf"}
+![](figures/static/seasonal_stations.png){fig-alt="Line charts of the monthly ratio of modeled to observed wind speed for LOCA2-Hybrid and WRF, at all stations and at airports only."}
+:::
+
+Seasonal cycle of the ratio of modeled to observed wind speed at station locations. The cycle is nearly flat, with a mild winter excess.
+:::
+
+- The seasonal cycle of agreement is resolved comparably across regions.
+- Both datasets agree slightly better with observations in summer than in winter.
+- LOCA2-Hybrid peaks in January in six of eight regions. WRF's peak month varies among October, November, December, January, and May. The statistical method inherits one seasonal signature for the whole domain, while the dynamical model produces seasonality specific to each region.
+
+### Regional structure
+
+::: {#fig-regions}
+```{=html}
+<iframe class="d-none d-md-block" src="figures/html/region_assignment.html" width="100%" height="704px" frameborder="0" scrolling="no" title="Map of weather stations colored by assigned California climate region."></iframe>
+```
+::: {.content-visible when-format="html"}
+![](figures/static/region_assignment.png){.d-md-none fig-alt="Map of weather stations colored by assigned California climate region."}
+:::
+::: {.content-visible when-format="pdf"}
+![](figures/static/region_assignment.png){fig-alt="Map of weather stations colored by assigned California climate region."}
+:::
+
+Assignment of stations to regions, based on station coordinates and elevation. The boundaries are approximate and can be wrong at the edges.
+:::
+
+::: {#fig-agreement-region}
+```{=html}
+<iframe class="d-none d-md-block" src="figures/html/agreement_by_region.html" width="100%" height="684px" frameborder="0" scrolling="no" title="Dot-and-bar chart of the median and interquartile range of the model-to-observation ratio in eight California regions, for all stations and for airports only."></iframe>
+```
+::: {.content-visible when-format="html"}
+![](figures/static/agreement_by_region.png){.d-md-none fig-alt="Dot-and-bar chart of the median and interquartile range of the model-to-observation ratio in eight California regions, for all stations and for airports only."}
+:::
+::: {.content-visible when-format="pdf"}
+![](figures/static/agreement_by_region.png){fig-alt="Dot-and-bar chart of the median and interquartile range of the model-to-observation ratio in eight California regions, for all stations and for airports only."}
+:::
+
+Ratio of modeled to observed wind speed by region: median (dot) and interquartile range (bar). The airport panel is the one least affected by station siting.
+:::
+
+**Agreement is fairly uniform across regions at airports, and varies by region everywhere else.**
+
+| Region | Airport stations | LOCA2 ratio | WRF ratio |
+|---|---|---|---|
+| North Coast | 12 | 1.122 | 1.050 |
+| Bay & Delta | 25 | 1.046 | **0.811** |
+| Central Coast | 8 | 0.983 | 0.917 |
+| South Coast | 60 | 1.052 | 0.952 |
+| Sierra Nevada | 11 | 1.018 | 1.106 |
+| Central Valley | 25 | 0.996 | 1.064 |
+| Mojave/Sonoran | 46 | **0.873** | 1.020 |
+| Northeast | 10 | **0.827** | 1.110 |
+
+: Median ratio of modeled to observed wind speed at airport stations, by region. Bold marks the lowest values. Ten airport stations fall outside these regions. {#tbl-region .striped}
+
+For each dataset, five of the eight regions sit within ±10% of observations. The good result at airports is therefore not an average of large, opposing regional errors.
+
+**The largest exceptions are not shared.** LOCA2-Hybrid runs low in the Mojave/Sonoran and Northeast regions, which are the most arid, while WRF does not. WRF runs low in the Bay & Delta, where a sea breeze through a single gap in the terrain dominates the wind climate, while LOCA2-Hybrid does not.
+
+## Where do coarse and fine data diverge? {#sec-era5}
+
+ERA5 is used here for the one thing it is uniquely good for: complete, uniform coverage. That coverage supplies a *control region*, the ocean, where any effect of terrain resolution should disappear.
+
+::: {#fig-ratio-region}
+```{=html}
+<iframe class="d-none d-md-block" src="figures/html/ratio_by_region.html" width="100%" height="454px" frameborder="0" scrolling="no" title="Line charts of the median ratio to ERA5 for LOCA2-Hybrid, WRF, and CONUS404, by ocean, coastal, and land area and by land fraction of the grid cell."></iframe>
+```
+::: {.content-visible when-format="html"}
+![](figures/static/ratio_by_region.png){.d-md-none fig-alt="Line charts of the median ratio to ERA5 for LOCA2-Hybrid, WRF, and CONUS404, by ocean, coastal, and land area and by land fraction of the grid cell."}
+:::
+::: {.content-visible when-format="pdf"}
+![](figures/static/ratio_by_region.png){fig-alt="Line charts of the median ratio to ERA5 for LOCA2-Hybrid, WRF, and CONUS404, by ocean, coastal, and land area and by land fraction of the grid cell."}
+:::
+
+Median ratio to ERA5 by surface type (left) and by the fraction of each grid cell that is land (right). WRF and CONUS404 rise together from ocean to land, while LOCA2-Hybrid rises less.
+:::
+
+| Dataset | Ocean | Coastal | Land | All areas |
+|---|---|---|---|---|
+| WRF | **0.995** | 1.167 | **1.617** | 1.458 |
+| CONUS404 | **0.996** | 1.180 | **1.522** | 1.124 |
+| LOCA2 | Not available | 1.163 | 1.289 | 1.285 |
+
+: Median ratio of wind speed to ERA5, by surface type. {#tbl-era5 .striped}
+
+Over open water, WRF and CONUS404 agree with ERA5 to within half a percent. Over land, they diverge from it by 52–62%.
+
+::: {.callout-tip title="The ocean result is decisive"}
+A calibration error would bias a model everywhere, including over water. It does not. **The disagreement over land is a difference in resolution, not an error.**
+:::
+
+## Summary of results {#sec-summary}
+
+| Dimension | LOCA2 | WRF |
+|---|---|---|
+| Mean bias | **Good:** 0.996 at airports | **Good:** 0.995 at airports |
+| Spatial pattern | **Caution:** too smooth (0.902 against CONUS404) | **Good:** 1.020 against CONUS404 |
+| Terrain response | **Caution:** flat across elevation bands | **Good:** follows fine-scale terrain |
+| Seasonal structure | **Good:** flat ratio, one peak for the whole domain | **Good:** flat ratio, regional peaks |
+| Diurnal structure | **Not assessed:** no hourly data | **Not assessed:** hourly analysis not done |
+| Extremes | **Not assessed:** no maximum wind variable | **Caution:** 13% low at the 99th percentile |
+| Distribution shape | **Caution:** `k` of 2.18 against 1.51 observed | **Caution:** `k` of 2.92 against 1.51 observed |
+
+: Summary of wind speed results by quality dimension. {#tbl-wind-summary .striped}
+
+Both datasets get the average right and the shape wrong. Whether that limitation is critical depends on the use case.
+
+## Limitations
+
+### Observations
+
+- **Only airports are unobstructed.** Every other station class mixes model error with the effect of shelter.
+- **Stations are points.** Part of the reason that so few stations fall within ±10% is the mismatch between a point and a grid cell average.
+- **Calm winds are recorded as zero.** Observed averages are biased low, so every ratio is slightly generous to the model.
+- **Values are rounded when reported.** This does not affect averages, but it does affect the Weibull fits and quantile ratios.
+- **Retained stations are not a random sample.** Of the 338 stations removed, 292 had records shorter than 60 months.
+- **Coverage has gaps.** There are no ocean stations and few unobstructed stations in high terrain. The Sierra Nevada has 11 airport stations and 73 RAWS. The data are hardest to verify where they diverge most from ERA5.
+
+### What was not measured
+
+- **Uncertainty.** Every result is a median, with no confidence interval and no adjustment for [effective sample size](/glossary/index.qmd#effective-sample-size).
+- **Hourly behavior.** No hourly model data were used, so there is no diurnal analysis.
+- **Future conditions.** The analysis is historical only and does not test whether skill holds under warming.
+
+### Next steps
+
+1. Estimate the uncertainty of every main result.
+2. Diagnose the cause of the distribution shape error. Candidates are effective resolution, temporal averaging, and the model's treatment of the lower atmosphere.
+3. Analyze hourly wind.

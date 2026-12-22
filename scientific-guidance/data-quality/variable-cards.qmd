@@ -1,0 +1,78 @@
+---
+title: "Variable Cards"
+author:
+  - name:
+      literal: "Cal-Adapt"
+date: "2026-12-21"
+date-modified: &date-modified "2026-12-21"
+citation:
+  publisher: "Cal-Adapt"
+  issued: *date-modified
+format:
+  html: default
+  pdf: default
+---
+
+Each card describes one variable: what it is, where it comes from, what to use it for, and which known issues apply. Cards are organized by the variable name used in the data catalog. For use-case guidance, see the [Recommendation Matrix](recommendation-matrix.qmd).
+
+## Wind speed at 10m (`wspeed`) {#sec-wspeed}
+
+Daily average 10 m wind speed. Hourly wind *speeds* are averaged to a daily value. It is **not** the magnitude of the daily average wind components.
+
+| | |
+|---|---|
+| **Datasets** | LOCA2-Hybrid (3 km); WRF also carries native wind |
+| **Units** | m/s |
+| **Temporal resolution** | Daily |
+| **Type** | Scalar, downscaled separately from the components |
+| **Provenance** | Global climate model → LOCA2-Hybrid downscaling (WRF pattern library) → `wspeed` |
+| **Use for** | Wind speed magnitude |
+| **Do not confuse with** | `uas` and `vas`, whose combined magnitude does not equal `wspeed` |
+
+: Summary of the `wspeed` variable. {#tbl-card-wspeed .striped}
+
+::: {.callout-important title="Use wspeed directly"}
+`wspeed` and $\sqrt{uas^2 + vas^2}$ differ at daily resolution **by design**. Wind speed is always positive, while the components are signed and can cancel over a day. The three fields are downscaled and bias-corrected separately, with different handling of extreme values. Do not reconstruct wind speed from the daily components. The Scripps Institution of Oceanography, which produces LOCA2-Hybrid, confirmed this explanation and recommends using `wspeed` directly (Scripps Institution of Oceanography, personal communication by email, August 2026).
+:::
+
+**Validation:** Scripps' seasonal validation of the California product reports a root-mean-square error of about 0.4–0.5% [@pierce-loca2-hybrid-validation-2023]. For the comparison with stations, CONUS404, and ERA5, see [Wind speed at 10m (`wspeed`)](wind-speed.qmd).
+
+## Eastward wind component at 10m (`uas`) {#sec-uas}
+
+Eastward (zonal) component of the 10 m wind, as a daily average. Positive values are eastward. Because it is averaged as a vector, opposing flow within a day cancels.
+
+| | |
+|---|---|
+| **Datasets** | LOCA2-Hybrid (3 km); WRF (native) |
+| **Units** | m/s |
+| **Temporal resolution** | Daily |
+| **Type** | Vector component (signed) |
+| **Provenance** | Global climate model → LOCA2-Hybrid downscaling (WRF pattern library) → `uas` |
+| **Use for** | Wind direction and vector operations, paired with `vas` |
+| **Do not confuse with** | `wspeed`, a scalar speed |
+
+: Summary of the `uas` variable. {#tbl-card-uas .striped}
+
+**Known issue:** Do not calculate wind speed from the daily components. Use [`wspeed`](#sec-wspeed).
+
+**Validation:** Scripps' seasonal validation reports a root-mean-square error of about 0.0 m/s [@pierce-loca2-hybrid-validation-2023].
+
+## Northward wind component at 10m (`vas`) {#sec-vas}
+
+Northward (meridional) component of the 10 m wind, as a daily average. Positive values are northward. Because it is averaged as a vector, opposing flow within a day cancels.
+
+| | |
+|---|---|
+| **Datasets** | LOCA2-Hybrid (3 km); WRF (native) |
+| **Units** | m/s |
+| **Temporal resolution** | Daily |
+| **Type** | Vector component (signed) |
+| **Provenance** | Global climate model → LOCA2-Hybrid downscaling (WRF pattern library) → `vas` |
+| **Use for** | Wind direction and vector operations, paired with `uas` |
+| **Do not confuse with** | `wspeed`, a scalar speed |
+
+: Summary of the `vas` variable. {#tbl-card-vas .striped}
+
+**Known issue:** Do not calculate wind speed from the daily components. Use [`wspeed`](#sec-wspeed).
+
+**Validation:** Scripps' seasonal validation reports a root-mean-square error of about 0.0 m/s [@pierce-loca2-hybrid-validation-2023].

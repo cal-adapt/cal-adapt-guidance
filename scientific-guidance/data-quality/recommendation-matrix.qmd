@@ -1,0 +1,44 @@
+---
+title: "Recommendation Matrix"
+author:
+  - name:
+      literal: "Cal-Adapt"
+date: "2026-12-21"
+date-modified: &date-modified "2026-12-21"
+citation:
+  publisher: "Cal-Adapt"
+  issued: *date-modified
+format:
+  html: default
+  pdf: default
+---
+
+This page summarizes where each dataset holds up and where it breaks down, by variable and use case. It currently covers 10 m wind speed. The evidence is on the [Wind speed at 10m (`wspeed`)](wind-speed.qmd) page.
+
+::: {.callout-important title="These recommendations are preliminary"}
+All entries are drafts. Confidence ratings have not yet been assigned.
+:::
+
+## Which dataset suits which wind application?
+
+| Dataset | Use case | Region or terrain | Where it holds | Where it breaks down |
+|-----------|---------------|---------------|-----------------|--------------------|
+| WRF | Wildfire weather and Public Safety Power Shutoffs (Diablo and Santa Ana winds) | Complex terrain and downslope-wind corridors | Dynamical downscaling resolves terrain-driven downslope winds and their timing | Absolute speed bias; sensitivity to calm periods and thresholds; terrain smaller than a grid cell |
+| WRF | Wind resource characterization | Statewide, especially complex terrain and the coast | Regional spatial pattern of the wind resource | Absolute speed bias at 10 m; hub height is not a native level, so values must be extrapolated; coastal transitions |
+| WRF | Extreme wind loads and grid resilience | Statewide | Spatial placement of high-wind zones | Magnitude of extremes; robustness of changes in maximum winds is not established |
+| LOCA2-Hybrid | Any | Statewide | Provides a wind field where WRF is unavailable | `wspeed` must be used directly rather than calculated from `uas` and `vas`; no maximum wind speed is published |
+
+: Preliminary recommendations for 10 m wind speed by dataset and use case. {#tbl-recommendations .striped}
+
+## What has been assessed?
+
+| Dataset | Use case | Dimensions assessed |
+|---|---|---|
+| WRF | Wildfire weather | Spatial pattern; diurnal and seasonal structure; extremes |
+| WRF | Wind resource characterization | Mean bias; spatial pattern |
+| WRF | Extreme wind loads | Extremes; spatial pattern |
+| LOCA2-Hybrid | Any | Consistency between variables; mean bias; absolute magnitude |
+
+: Quality dimensions behind each recommendation. See [Scope & Definitions](scope-and-definitions.qmd#sec-good) for what each dimension means. {#tbl-dimensions-assessed .striped}
+
+Two questions remain open for wind: whether projected decreases in wind speed are robust for maximum winds as well as averages, and whether the spatial pattern of wind trends is consistent across [global warming levels](/scientific-guidance/global-warming-levels.qmd).

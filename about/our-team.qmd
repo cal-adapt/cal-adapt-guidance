@@ -64,13 +64,6 @@ This team is led by Dr. Owen Doherty (Eagle Rock Analytics, Inc.) and organized 
 :::
 
 ::: {.g-col-12 .g-col-md-6 .g-col-lg-4 .team-card}
-![](images/team/nancy-freitas.jpg){fig-alt="Headshot of Nancy Freitas"}
-<p class="team-name"><a href="https://www.linkedin.com/in/nancy-freitas-67892a74/" target="_blank">Nancy Freitas</a></p>
-<p class="team-title">Engagement Lead</p>
-<p class="team-association">Eagle Rock Analytics</p>
-:::
-
-::: {.g-col-12 .g-col-md-6 .g-col-lg-4 .team-card}
 ![](images/team/hector-inda.jpg){fig-alt="Headshot of Héctor Inda"}
 <p class="team-name">Héctor Inda</p>
 <p class="team-title">Atmospheric Scientist</p>
@@ -94,13 +87,6 @@ This team is led by Dr. Owen Doherty (Eagle Rock Analytics, Inc.) and organized 
 ::: {.g-col-12 .g-col-md-6 .g-col-lg-4 .team-card}
 ![](images/team/ana-ordonez.jpg){fig-alt="Headshot of Ana Ordonez"}
 <p class="team-name"><a href="https://www.linkedin.com/in/ana-ordonez-458612117" target="_blank">Ana Ordonez</a></p>
-<p class="team-title">Research Associate</p>
-<p class="team-association">Eagle Rock Analytics</p>
-:::
-
-::: {.g-col-12 .g-col-md-6 .g-col-lg-4 .team-card}
-![](images/team/vanessa-machuca.png){fig-alt="Headshot of Vanessa Machuca"}
-<p class="team-name">Vanessa Machuca</p>
 <p class="team-title">Research Associate</p>
 <p class="team-association">Eagle Rock Analytics</p>
 :::
@@ -139,10 +125,10 @@ This team is led by Dr. Owen Doherty (Eagle Rock Analytics, Inc.) and organized 
 
 We are also grateful to the following past team members for their contributions to the project:
 
-- **Nancy Thomas**: Executive Director, Geospatial Innovation Facility, U.C. Berkeley
 - **Smitha Buddhavarapu**: Stakeholder Engagement, Energy and Resources Group, U.C. Berkeley
 - **Nabig Chaudhry**: PhD Student, Energy and Resources Group, U.C. Berkeley
 - **Grace Di Cecco**: Postdoctoral Researcher, Eagle Rock Analytics
+- **Nancy Freitas**: Engagement Lead, Eagle Rock Analytics
 - **Brian Galey**: Software Engineer, Geospatial Innovation Facility, U.C. Berkeley
 - **Naomi Goldenson**: Analytics Lead, Center for Climate Science, and Dept. of Atmospheric and Oceanic Sciences, UCLA
 - **Chris Henrick**: Web Developer, Geospatial Innovation Facility, U.C. Berkeley
@@ -151,6 +137,8 @@ We are also grateful to the following past team members for their contributions 
 - **Eric Lehmer**: Senior Python Developer/Web Developer, Geospatial Innovation Facility, U.C. Berkeley
 - **Tianchi Liu**: Data Scientist, Spatial Informatics Group
 - **Julia Longmate**: Summer Research Associate, Eagle Rock Analytics
+- **Vanessa Machuca**: Research Associate, Eagle Rock Analytics
 - **Amber Mahone**: Energy and Environmental Economics, Inc.
 - **Shruti Mukhtyar**: Web Developer, Geospatial Innovation Facility, U.C. Berkeley
 - **John O'Brien**: Atmospheric Scientist, Eagle Rock Analytics
+- **Nancy Thomas**: Executive Director, Geospatial Innovation Facility, U.C. Berkeley

@@ -134,6 +134,11 @@ website:
             - scientific-guidance/climate_profiles/standard-year.qmd
             - scientific-guidance/climate_profiles/typical-met-year.qmd
             - scientific-guidance/climate_profiles/extreme-met-year.qmd
+        - text: "Compound Events"
+          href: scientific-guidance/compound-events/index.qmd
+          contents:
+            - text: "Compound Events Tutorial"
+              href: scientific-guidance/compound-events/compound-event-tutorial.qmd
         - text: Extreme Value Analysis
           href: scientific-guidance/extreme-value-analysis.qmd
         - text: Global Warming Levels
@@ -168,11 +173,6 @@ website:
             - scientific-guidance/climate_profiles/extreme-met-year.qmd
         - text: Census Tracts
           href: scientific-guidance/census-tracts.qmd
-        - text: "Compound Events"
-          href: scientific-guidance/compound-events/index.qmd
-          contents:
-            - text: "Compound Events Tutorial"
-              href: scientific-guidance/compound-events/compound-event-tutorial.qmd
         - text: WRF vs. LOCA2-Hybrid
           href: scientific-guidance/WRF-vs-LOCA2-Hybrid.qmd
 

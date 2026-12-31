@@ -160,19 +160,6 @@ website:
               href: scientific-guidance/uncertainty/scenario_uncertainty.qmd
             - text: "Internal Variability"
               href: scientific-guidance/uncertainty/internal_variability.qmd
-        - text: Extreme Value Analysis
-          href: scientific-guidance/extreme-value-analysis.qmd
-        - text: Heat Metrics
-          href: scientific-guidance/heat-metrics.qmd
-        - text: "Climate Profiles"
-          href: scientific-guidance/climate_profiles/index.qmd
-          contents:
-            - scientific-guidance/climate_profiles/climate-profiles-data.qmd
-            - scientific-guidance/climate_profiles/standard-year.qmd
-            - scientific-guidance/climate_profiles/typical-met-year.qmd
-            - scientific-guidance/climate_profiles/extreme-met-year.qmd
-        - text: Census Tracts
-          href: scientific-guidance/census-tracts.qmd
         - text: WRF vs. LOCA2-Hybrid
           href: scientific-guidance/WRF-vs-LOCA2-Hybrid.qmd
 
